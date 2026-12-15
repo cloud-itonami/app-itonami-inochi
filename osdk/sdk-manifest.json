@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-inochi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiInochi",
+  "ontologySha256": "51622d71d760782cd3674a5bc98eb367b48504952bc1a1779fc1efea11462731",
+  "ontologyMetadataSha256": "bf77015f5534f83fa505c507dbd412d40b6a46574197a58a2881e258ebca7e80",
+  "sdkTreeSha256": "a4340cac9627ffaf2a0fbe2f63578ece4e8687d493f23ac18143c5e63a825fe5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "591bba497efb02168ba9d729ea5fefd6a447f2d42e8b98441cf6b74d4f686180"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8c93b2e3d6039078231b3926e5f809f7a86b5d0c69c7223501f64a216ce53d6e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9f3a5f4547ddd8aa646497f1ef895744ecd147d81532477a7555a1c4f9e382d0"
+    },
+    {
+      "path": "sdk/ontology/actions/computeSystemicPressureSignal.ts",
+      "sha256": "3a02ed4d1522a1857731fd2241303a4e48333cbd60ca8b6d2f5bde59eef347df"
+    },
+    {
+      "path": "sdk/ontology/actions/detectEcologicalPressure.ts",
+      "sha256": "21bedfdd842e7d648341cf6be3b12c507cebe1295059a63e2c0e0d05b22ebe9e"
+    },
+    {
+      "path": "sdk/ontology/actions/emitKotobaDatom.ts",
+      "sha256": "b40a649fe4510aefa5a075a5954fdc0fc88c7311b058b3c9ee6db1435cb02b10"
+    },
+    {
+      "path": "sdk/ontology/actions/emitSpeciesObservation.ts",
+      "sha256": "49346496cf33eebf912ec697e04edda2bc3327ca12bec3a39ebe3abd2880f08b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEcosystemBiome.ts",
+      "sha256": "c7ab62b21bab9eb6b49e3b921aebb9c15f510526c5de4a535ac98f46b6de9127"
+    },
+    {
+      "path": "sdk/ontology/actions/submitRestorationProposal.ts",
+      "sha256": "01458addf00762e3e0b184df0bd826f1aaee74f270179702e687053d82245ed6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8f7bf151f6b2adbdb90fd0c43c6a9a4c2257a8277b0efe4e77eeef982da06c86"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c3f87020fd4d2f8639e51f3626982b8dd3a55659450026aed61196c66380093a"
+    },
+    {
+      "path": "sdk/ontology/objects/EcologicalPressure.ts",
+      "sha256": "eb971f50005386742d75b180877dbc1c5d8cfbe9217c15612a85a68a658ac548"
+    },
+    {
+      "path": "sdk/ontology/objects/EcosystemBiome.ts",
+      "sha256": "96d868c5a8b7a82a11921cca857d391cfffa73a30d9264492e594ac9cea24e5b"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaDatom.ts",
+      "sha256": "2e77b580d4ed83aacc1d161b1630945f35a3046caf4959d34dfaad1150d0bcd6"
+    },
+    {
+      "path": "sdk/ontology/objects/RestorationProposal.ts",
+      "sha256": "47dd40f6755259348d29472009666309b7e7c445af562642cd942a7291fe6495"
+    },
+    {
+      "path": "sdk/ontology/objects/SpeciesObservation.ts",
+      "sha256": "2178c86cfac93a792ff2edb9b56a59acaf0403aabd24f4251c950e7e51eae6fa"
+    },
+    {
+      "path": "sdk/ontology/objects/SystemicPressureSignal.ts",
+      "sha256": "648bcb4dce775226d16917b300ea57623317329bde595ab8c48a4aa6cf545b0c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
