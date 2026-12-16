@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,85 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-inochi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objSpeciesObservation = defineObject({
-  apiName: "SpeciesObservation",
-  displayName: "Species Observation",
-  pluralDisplayName: "Species Observations",
-  description: "An append-only bounded observation of a species within a biome, emitted as a Kotoba datom.",
-  primaryKeyPropertyApiName: "observationId",
-  titlePropertyApiName: "observationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    observationId: str(),
-    speciesName: str(),
-    biomeCode: str(),
-    populationEstimate: int(),
-    observedAt: ts(),
-    isVerified: bool(),
-    biomeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objEcosystemBiome = defineObject({
   apiName: "EcosystemBiome",
   displayName: "Ecosystem Biome",
   pluralDisplayName: "Ecosystem Biomes",
-  description: "A registered biome or ecosystem region tracked by the Inochi organ for ecological pressure monitoring.",
+  description: "A registered biome within the Tamaki-centered organism, representing a bounded ecological zone with defined boundaries and governance status.",
   primaryKeyPropertyApiName: "biomeId",
   titlePropertyApiName: "biomeId",
   implementsInterfaces: interfaceMapping,
@@ -117,14 +136,44 @@ export const objEcosystemBiome = defineObject({
     biomeId: str(),
     biomeName: str(),
     regionCode: str(),
-    surfaceAreaKm2: dbl(),
-    registeredAt: ts(),
+    registrationTimestamp: ts(),
     isActive: bool(),
-    pressureId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    areaHectares: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSpeciesObservation = defineObject({
+  apiName: "SpeciesObservation",
+  displayName: "Species Observation",
+  pluralDisplayName: "Species Observations",
+  description: "A bounded observation of a species within an ecosystem, emitted as append-only Kotoba datom data under manifest.edn gates.",
+  primaryKeyPropertyApiName: "observationId",
+  titlePropertyApiName: "observationId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    observationId: str(),
+    speciesName: str(),
+    observationTimestamp: ts(),
+    populationEstimate: int(),
+    confidenceLevel: dbl(),
+    isVerified: bool(),
+    biomeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,71 +183,25 @@ export const objEcologicalPressure = defineObject({
   apiName: "EcologicalPressure",
   displayName: "Ecological Pressure",
   pluralDisplayName: "Ecological Pressures",
-  description: "An aggregate ecological pressure signal derived from multiple species observations, routed toward restoration.",
+  description: "A detected ecological pressure within a biome, representing environmental stressors that may affect species and ecosystem health.",
   primaryKeyPropertyApiName: "pressureId",
   titlePropertyApiName: "pressureId",
   implementsInterfaces: interfaceMapping,
   properties: {
     pressureId: str(),
     pressureType: str(),
-    severityScore: dbl(),
-    affectedBiomeCount: int(),
-    detectedAt: ts(),
-    isRoutedToRestoration: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRestorationProposal = defineObject({
-  apiName: "RestorationProposal",
-  displayName: "Restoration Proposal",
-  pluralDisplayName: "Restoration Proposals",
-  description: "A bounded restoration proposal generated from aggregate ecological pressure findings, subject to Tamaki organism-level authority.",
-  primaryKeyPropertyApiName: "proposalId",
-  titlePropertyApiName: "proposalId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    proposalId: str(),
-    proposalTitle: str(),
-    targetBiomeId: str(),
-    estimatedCostYen: dbl(),
-    submittedAt: ts(),
-    isApproved: bool(),
-    pressureId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKotobaDatom = defineObject({
-  apiName: "KotobaDatom",
-  displayName: "Kotoba Datom",
-  pluralDisplayName: "Kotoba Datoms",
-  description: "An append-only Kotoba datom record emitted by the Inochi organ mesh for the Tamaki-centered organism.",
-  primaryKeyPropertyApiName: "datomId",
-  titlePropertyApiName: "datomId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    datomId: str(),
-    datomType: str(),
-    sourceActor: str(),
-    payloadSizeBytes: int(),
-    emittedAt: ts(),
-    isImmutable: bool(),
-    observationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    severityLevel: int(),
+    detectedTimestamp: ts(),
+    isEscalated: bool(),
+    affectedAreaPercent: dbl(),
+    biomeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,153 +211,258 @@ export const objSystemicPressureSignal = defineObject({
   apiName: "SystemicPressureSignal",
   displayName: "Systemic Pressure Signal",
   pluralDisplayName: "Systemic Pressure Signals",
-  description: "A systemic pressure signal aggregated across multiple biomes and species, used for organism-level health assessment.",
+  description: "An aggregate signal computed from multiple ecological pressures, representing systemic stress patterns across the living-world organism.",
   primaryKeyPropertyApiName: "signalId",
   titlePropertyApiName: "signalId",
   implementsInterfaces: interfaceMapping,
   properties: {
     signalId: str(),
+    signalStrength: dbl(),
+    computationTimestamp: ts(),
+    pressureCount: int(),
+    isThresholdExceeded: bool(),
     signalCategory: str(),
-    aggregatedScore: dbl(),
-    contributingPressureCount: int(),
-    computedAt: ts(),
-    isEscalated: bool(),
     pressureId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkBiomeSpeciesObservations = defineLink({
-  apiName: "biomeSpeciesObservations",
+export const objRestorationProposal = defineObject({
+  apiName: "RestorationProposal",
+  displayName: "Restoration Proposal",
+  pluralDisplayName: "Restoration Proposals",
+  description: "A bounded proposal for ecological restoration, routed from aggregate systemic findings toward Tamaki organism-level authority.",
+  primaryKeyPropertyApiName: "proposalId",
+  titlePropertyApiName: "proposalId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    proposalId: str(),
+    proposalTitle: str(),
+    submittedTimestamp: ts(),
+    estimatedCost: dbl(),
+    isApproved: bool(),
+    reviewStatus: str(),
+    signalId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKotobaDatom = defineObject({
+  apiName: "KotobaDatom",
+  displayName: "Kotoba Datom",
+  pluralDisplayName: "Kotoba Datoms",
+  description: "An append-only Kotoba datom record that carries governed observation data into the Kotoba mesh for systemic analysis.",
+  primaryKeyPropertyApiName: "datomId",
+  titlePropertyApiName: "datomId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    datomId: str(),
+    datomType: str(),
+    emissionTimestamp: ts(),
+    payloadSizeBytes: int(),
+    isAcknowledged: bool(),
+    meshTopic: str(),
+    observationId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkBiomeContainsObservation = defineLink({
+  apiName: "biomeContainsObservation",
   one: {
     object: objEcosystemBiome,
     metadata: {
-      apiName: "speciesObservations",
-      displayName: "speciesObservations",
-      pluralDisplayName: "speciesObservations",
+      apiName: "observations",
+      displayName: "observations",
+      pluralDisplayName: "observations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSpeciesObservation,
     metadata: {
-      apiName: "biomeRecord",
-      displayName: "biomeRecord",
-      pluralDisplayName: "biomeRecord",
+      apiName: "biome",
+      displayName: "biome",
+      pluralDisplayName: "biome",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "biomeId",
 });
 
-export const linkPressureBiomeImpact = defineLink({
-  apiName: "pressureBiomeImpact",
+export const linkBiomeExperiencesPressure = defineLink({
+  apiName: "biomeExperiencesPressure",
   one: {
-    object: objEcologicalPressure,
-    metadata: {
-      apiName: "affectedBiomes",
-      displayName: "affectedBiomes",
-      pluralDisplayName: "affectedBiomes",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objEcosystemBiome,
     metadata: {
-      apiName: "causingPressure",
-      displayName: "causingPressure",
-      pluralDisplayName: "causingPressure",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "pressureId",
-});
-
-export const linkPressureRestorationProposal = defineLink({
-  apiName: "pressureRestorationProposal",
-  one: {
-    object: objEcologicalPressure,
-    metadata: {
-      apiName: "restorationProposals",
-      displayName: "restorationProposals",
-      pluralDisplayName: "restorationProposals",
+      apiName: "pressures",
+      displayName: "pressures",
+      pluralDisplayName: "pressures",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRestorationProposal,
+    object: objEcologicalPressure,
     metadata: {
-      apiName: "sourcePressure",
-      displayName: "sourcePressure",
-      pluralDisplayName: "sourcePressure",
+      apiName: "biome",
+      displayName: "biome",
+      pluralDisplayName: "biome",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "pressureId",
+  manyForeignKeyProperty: "biomeId",
 });
 
-export const linkObservationDatomEmission = defineLink({
-  apiName: "observationDatomEmission",
-  one: {
-    object: objSpeciesObservation,
-    metadata: {
-      apiName: "emittedDatoms",
-      displayName: "emittedDatoms",
-      pluralDisplayName: "emittedDatoms",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objKotobaDatom,
-    metadata: {
-      apiName: "sourceObservation",
-      displayName: "sourceObservation",
-      pluralDisplayName: "sourceObservation",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "observationId",
-});
-
-export const linkPressureSystemicSignal = defineLink({
-  apiName: "pressureSystemicSignal",
+export const linkPressureContributesToSignal = defineLink({
+  apiName: "pressureContributesToSignal",
   one: {
     object: objEcologicalPressure,
     metadata: {
-      apiName: "systemicSignals",
-      displayName: "systemicSignals",
-      pluralDisplayName: "systemicSignals",
+      apiName: "contributingSignals",
+      displayName: "contributingSignals",
+      pluralDisplayName: "contributingSignals",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSystemicPressureSignal,
     metadata: {
-      apiName: "contributingPressure",
-      displayName: "contributingPressure",
-      pluralDisplayName: "contributingPressure",
+      apiName: "pressure",
+      displayName: "pressure",
+      pluralDisplayName: "pressure",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "pressureId",
 });
 
-export const actionEmitSpeciesObservation = defineCreateObjectAction({
-  objectType: objSpeciesObservation,
-  apiName: "emit-species-observation",
-  displayName: "Emit Species Observation",
-  description: "Creates a new append-only species observation datom within a biome, enforcing bounded observation gates.",
+export const linkSignalTriggersProposal = defineLink({
+  apiName: "signalTriggersProposal",
+  one: {
+    object: objSystemicPressureSignal,
+    metadata: {
+      apiName: "proposals",
+      displayName: "proposals",
+      pluralDisplayName: "proposals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRestorationProposal,
+    metadata: {
+      apiName: "signal",
+      displayName: "signal",
+      pluralDisplayName: "signal",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "signalId",
+});
+
+export const linkObservationEmitsDatom = defineLink({
+  apiName: "observationEmitsDatom",
+  one: {
+    object: objSpeciesObservation,
+    metadata: {
+      apiName: "datoms",
+      displayName: "datoms",
+      pluralDisplayName: "datoms",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotobaDatom,
+    metadata: {
+      apiName: "observation",
+      displayName: "observation",
+      pluralDisplayName: "observation",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "observationId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "inochiLivingWorldToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "inochiLivingWorldGovernedRecords",
+      displayName: "inochiLivingWorldGovernedRecords",
+      pluralDisplayName: "inochiLivingWorldGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEcosystemBiome,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "inochiLivingWorldToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "inochiLivingWorldDomainItems",
+      displayName: "inochiLivingWorldDomainItems",
+      pluralDisplayName: "inochiLivingWorldDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEcosystemBiome,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterEcosystemBiome = defineCreateObjectAction({
+  objectType: objEcosystemBiome,
+  apiName: "register-ecosystem-biome",
+  displayName: "Register Ecosystem Biome",
+  description: "Registers a new biome within the living-world organism with governance validation and area measurement.",
   status: "active",
   parameterConfiguration: {
-    observationId: reqStr(),
-    speciesName: reqStr(),
-    biomeCode: reqStr(),
-    populationEstimate: reqInt(),
+    biomeId: reqStr(),
+    biomeName: reqStr(),
+    regionCode: reqStr(),
+    registrationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,17 +471,17 @@ export const actionEmitSpeciesObservation = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterEcosystemBiome = defineCreateObjectAction({
-  objectType: objEcosystemBiome,
-  apiName: "register-ecosystem-biome",
-  displayName: "Register Ecosystem Biome",
-  description: "Registers a new biome or ecosystem region for active ecological pressure monitoring.",
+export const actionEmitSpeciesObservation = defineCreateObjectAction({
+  objectType: objSpeciesObservation,
+  apiName: "emit-species-observation",
+  displayName: "Emit Species Observation",
+  description: "Emits a bounded species observation as an append-only Kotoba datom under manifest.edn gates.",
   status: "active",
   parameterConfiguration: {
-    biomeId: reqStr(),
-    biomeName: reqStr(),
-    regionCode: reqStr(),
-    surfaceAreaKm2: reqDbl(),
+    observationId: reqStr(),
+    speciesName: reqStr(),
+    observationTimestamp: reqTs(),
+    populationEstimate: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,32 +494,13 @@ export const actionDetectEcologicalPressure = defineCreateObjectAction({
   objectType: objEcologicalPressure,
   apiName: "detect-ecological-pressure",
   displayName: "Detect Ecological Pressure",
-  description: "Aggregates species observations into an ecological pressure record with a normalized severity score.",
+  description: "Detects and records an ecological pressure within a biome, assigning severity and escalation status.",
   status: "active",
   parameterConfiguration: {
     pressureId: reqStr(),
     pressureType: reqStr(),
-    severityScore: reqDbl(),
-    affectedBiomeCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSubmitRestorationProposal = defineCreateObjectAction({
-  objectType: objRestorationProposal,
-  apiName: "submit-restoration-proposal",
-  displayName: "Submit Restoration Proposal",
-  description: "Generates a bounded restoration proposal from ecological pressure findings for organism-level review.",
-  status: "active",
-  parameterConfiguration: {
-    proposalId: reqStr(),
-    proposalTitle: reqStr(),
-    targetBiomeId: reqStr(),
-    estimatedCostYen: reqDbl(),
+    severityLevel: reqInt(),
+    detectedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -424,13 +513,32 @@ export const actionComputeSystemicPressureSignal = defineCreateObjectAction({
   objectType: objSystemicPressureSignal,
   apiName: "compute-systemic-pressure-signal",
   displayName: "Compute Systemic Pressure Signal",
-  description: "Aggregates multiple ecological pressures into a systemic signal for organism-level health assessment.",
+  description: "Computes an aggregate systemic pressure signal from multiple ecological pressures across biomes.",
   status: "active",
   parameterConfiguration: {
     signalId: reqStr(),
-    signalCategory: reqStr(),
-    aggregatedScore: reqDbl(),
-    contributingPressureCount: reqInt(),
+    signalStrength: reqDbl(),
+    computationTimestamp: reqTs(),
+    pressureCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSubmitRestorationProposal = defineCreateObjectAction({
+  objectType: objRestorationProposal,
+  apiName: "submit-restoration-proposal",
+  displayName: "Submit Restoration Proposal",
+  description: "Submits a bounded restoration proposal routed from systemic pressure findings toward organism-level authority.",
+  status: "active",
+  parameterConfiguration: {
+    proposalId: reqStr(),
+    proposalTitle: reqStr(),
+    submittedTimestamp: reqTs(),
+    estimatedCost: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -443,12 +551,12 @@ export const actionEmitKotobaDatom = defineCreateObjectAction({
   objectType: objKotobaDatom,
   apiName: "emit-kotoba-datom",
   displayName: "Emit Kotoba Datom",
-  description: "Emits an append-only Kotoba datom to the mesh for the Tamaki-centered organism.",
+  description: "Emits a governed datom to the Kotoba mesh for append-only systemic analysis and routing.",
   status: "active",
   parameterConfiguration: {
     datomId: reqStr(),
     datomType: reqStr(),
-    sourceActor: reqStr(),
+    emissionTimestamp: reqTs(),
     payloadSizeBytes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

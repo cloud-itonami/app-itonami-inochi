@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EcologicalPressure } from './EcologicalPressure.js';
+import type { RestorationProposal } from './RestorationProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +18,41 @@ import type {
 
 export namespace SystemicPressureSignal {
   export type PropertyKeys =
-    | 'aggregatedScore'
-    | 'computedAt'
-    | 'contributingPressureCount'
+    | 'canonicalTargetId'
+    | 'computationTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
+    | 'isThresholdExceeded'
+    | 'ontologyVerificationState'
+    | 'pressureCount'
     | 'pressureId'
+    | 'repositoryAnchorId'
     | 'signalCategory'
     | 'signalId'
+    | 'signalStrength'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contributingPressure: $SingleLinkAccessor<EcologicalPressure>;
+    readonly pressure: $SingleLinkAccessor<EcologicalPressure>;
+    readonly proposals: RestorationProposal.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AggregatedScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aggregatedScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComputedAt'
+     *   display name: 'ComputationTimestamp'
      */
-    readonly computedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContributingPressureCount'
-     */
-    readonly contributingPressureCount: $PropType['integer'] | undefined;
+    readonly computationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +80,33 @@ export namespace SystemicPressureSignal {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'IsThresholdExceeded'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly isThresholdExceeded: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PressureCount'
+     */
+    readonly pressureCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PressureId'
      */
     readonly pressureId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +119,12 @@ export namespace SystemicPressureSignal {
      *   display name: 'SignalId'
      */
     readonly signalId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalStrength'
+     */
+    readonly signalStrength: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +167,7 @@ export interface SystemicPressureSignal extends $ObjectTypeDefinition {
     strictProps: SystemicPressureSignal.StrictProps;
     requiredProps: 'signalId';
     apiName: 'SystemicPressureSignal';
-    description: 'A systemic pressure signal aggregated across multiple biomes and species, used for organism-level health assessment.';
+    description: 'An aggregate signal computed from multiple ecological pressures, representing systemic stress patterns across the living-world organism.';
     displayName: 'Systemic Pressure Signal';
     icon: {
       type: 'blueprint';
@@ -153,13 +176,14 @@ export interface SystemicPressureSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributingPressure: $ObjectMetadata.Link<EcologicalPressure, false>;
+      pressure: $ObjectMetadata.Link<EcologicalPressure, false>;
+      proposals: $ObjectMetadata.Link<RestorationProposal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'signalId';
@@ -168,21 +192,15 @@ export interface SystemicPressureSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AggregatedScore'
+       *   display name: 'CanonicalTargetId'
        */
-      aggregatedScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComputedAt'
+       *   display name: 'ComputationTimestamp'
        */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContributingPressureCount'
-       */
-      contributingPressureCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      computationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +228,33 @@ export interface SystemicPressureSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'IsThresholdExceeded'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isThresholdExceeded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PressureCount'
+       */
+      pressureCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PressureId'
        */
       pressureId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,6 +267,12 @@ export interface SystemicPressureSignal extends $ObjectTypeDefinition {
        *   display name: 'SignalId'
        */
       signalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalStrength'
+       */
+      signalStrength: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

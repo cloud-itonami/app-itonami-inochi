@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitRestorationProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,8 +29,8 @@ export namespace submitRestorationProposal {
       nullable: false;
       type: 'boolean';
     };
-    estimatedCostYen: {
-      displayName: 'EstimatedCostYen';
+    estimatedCost: {
+      displayName: 'EstimatedCost';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -47,8 +53,8 @@ export namespace submitRestorationProposal {
       nullable: true;
       type: 'boolean';
     };
-    pressureId: {
-      displayName: 'PressureId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,17 +71,29 @@ export namespace submitRestorationProposal {
       nullable: false;
       type: 'string';
     };
-    submittedAt: {
-      displayName: 'SubmittedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    targetBiomeId: {
-      displayName: 'TargetBiomeId';
+    reviewStatus: {
+      displayName: 'ReviewStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signalId: {
+      displayName: 'SignalId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    submittedTimestamp: {
+      displayName: 'SubmittedTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +110,16 @@ export namespace submitRestorationProposal {
   };
 
   /**
-   * Generates a bounded restoration proposal from ecological pressure findings for organism-level review.
+   * Submits a bounded restoration proposal routed from systemic pressure findings toward organism-level authority.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly estimatedCostYen: ActionParam.PrimitiveType<'double'>;
+    readonly estimatedCost: ActionParam.PrimitiveType<'double'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -107,15 +127,19 @@ export namespace submitRestorationProposal {
 
     readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pressureId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposalId: ActionParam.PrimitiveType<'string'>;
 
     readonly proposalTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetBiomeId: ActionParam.PrimitiveType<'string'>;
+    readonly reviewStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace submitRestorationProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates a bounded restoration proposal from ecological pressure findings for organism-level review.
+     * Submits a bounded restoration proposal routed from systemic pressure findings toward organism-level authority.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitRestorationProposal.Params,
@@ -140,30 +164,33 @@ export namespace submitRestorationProposal {
 }
 
 /**
- * Generates a bounded restoration proposal from ecological pressure findings for organism-level review.
+ * Submits a bounded restoration proposal routed from systemic pressure findings toward organism-level authority.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} estimatedCostYen
+ * @param {ActionParam.PrimitiveType<"double">} estimatedCost
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} [pressureId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} proposalId
  * @param {ActionParam.PrimitiveType<"string">} proposalTitle
- * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
- * @param {ActionParam.PrimitiveType<"string">} targetBiomeId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [reviewStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [signalId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitRestorationProposal extends ActionDefinition<submitRestorationProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitRestorationProposal';
-    description: 'Generates a bounded restoration proposal from ecological pressure findings for organism-level review.';
+    description: 'Submits a bounded restoration proposal routed from systemic pressure findings toward organism-level authority.';
     displayName: 'Submit Restoration Proposal';
     modifiedEntities: {
       RestorationProposal: {

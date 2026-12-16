@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EcosystemBiome } from './EcosystemBiome.js';
-import type { RestorationProposal } from './RestorationProposal.js';
 import type { SystemicPressureSignal } from './SystemicPressureSignal.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,32 +18,47 @@ import type {
 
 export namespace EcologicalPressure {
   export type PropertyKeys =
-    | 'affectedBiomeCount'
+    | 'affectedAreaPercent'
+    | 'biomeId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'detectedAt'
+    | 'detectedTimestamp'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRoutedToRestoration'
+    | 'isEscalated'
+    | 'ontologyVerificationState'
     | 'pressureId'
     | 'pressureType'
-    | 'severityScore'
+    | 'repositoryAnchorId'
+    | 'severityLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedBiomes: EcosystemBiome.ObjectSet;
-    readonly restorationProposals: RestorationProposal.ObjectSet;
-    readonly systemicSignals: SystemicPressureSignal.ObjectSet;
+    readonly biome: $SingleLinkAccessor<EcosystemBiome>;
+    readonly contributingSignals: SystemicPressureSignal.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedBiomeCount'
+     *   display name: 'AffectedAreaPercent'
      */
-    readonly affectedBiomeCount: $PropType['integer'] | undefined;
+    readonly affectedAreaPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BiomeId'
+     */
+    readonly biomeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,9 +68,9 @@ export namespace EcologicalPressure {
     /**
      *   property status: active
      *
-     *   display name: 'DetectedAt'
+     *   display name: 'DetectedTimestamp'
      */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
+    readonly detectedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +92,15 @@ export namespace EcologicalPressure {
     /**
      *   property status: active
      *
-     *   display name: 'IsRoutedToRestoration'
+     *   display name: 'IsEscalated'
      */
-    readonly isRoutedToRestoration: $PropType['boolean'] | undefined;
+    readonly isEscalated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +116,15 @@ export namespace EcologicalPressure {
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +167,7 @@ export interface EcologicalPressure extends $ObjectTypeDefinition {
     strictProps: EcologicalPressure.StrictProps;
     requiredProps: 'pressureId';
     apiName: 'EcologicalPressure';
-    description: 'An aggregate ecological pressure signal derived from multiple species observations, routed toward restoration.';
+    description: 'A detected ecological pressure within a biome, representing environmental stressors that may affect species and ecosystem health.';
     displayName: 'Ecological Pressure';
     icon: {
       type: 'blueprint';
@@ -150,15 +176,14 @@ export interface EcologicalPressure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedBiomes: $ObjectMetadata.Link<EcosystemBiome, true>;
-      restorationProposals: $ObjectMetadata.Link<RestorationProposal, true>;
-      systemicSignals: $ObjectMetadata.Link<SystemicPressureSignal, true>;
+      biome: $ObjectMetadata.Link<EcosystemBiome, false>;
+      contributingSignals: $ObjectMetadata.Link<SystemicPressureSignal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'pressureId';
@@ -167,9 +192,21 @@ export interface EcologicalPressure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedBiomeCount'
+       *   display name: 'AffectedAreaPercent'
        */
-      affectedBiomeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      affectedAreaPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BiomeId'
+       */
+      biomeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +216,9 @@ export interface EcologicalPressure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectedAt'
+       *   display name: 'DetectedTimestamp'
        */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      detectedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +240,15 @@ export interface EcologicalPressure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRoutedToRestoration'
+       *   display name: 'IsEscalated'
        */
-      isRoutedToRestoration: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +264,15 @@ export interface EcologicalPressure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

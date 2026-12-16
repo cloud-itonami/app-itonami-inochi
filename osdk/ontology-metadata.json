@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-systemic-pressure-signal": {
       "apiName": "compute-systemic-pressure-signal",
-      "description": "Aggregates multiple ecological pressures into a systemic signal for organism-level health assessment.",
+      "description": "Computes an aggregate systemic pressure signal from multiple ecological pressures across biomes.",
       "displayName": "Compute Systemic Pressure Signal",
       "operations": [
         {
@@ -11,30 +11,21 @@
         }
       ],
       "parameters": {
-        "aggregatedScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AggregatedScore",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "computedAt": {
+        "computationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ComputedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "contributingPressureCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ContributingPressureCount",
+          "displayName": "ComputationTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -44,6 +35,227 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isThresholdExceeded": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsThresholdExceeded",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pressureCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PressureCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "pressureId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PressureId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalCategory",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalId",
+          "required": true,
+          "typeClasses": []
+        },
+        "signalStrength": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SignalStrength",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.compute-systemic-pressure-signal",
+      "status": "ACTIVE"
+    },
+    "detect-ecological-pressure": {
+      "apiName": "detect-ecological-pressure",
+      "description": "Detects and records an ecological pressure within a biome, assigning severity and escalation status.",
+      "displayName": "Detect Ecological Pressure",
+      "operations": [
+        {
+          "objectTypeApiName": "EcologicalPressure",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "affectedAreaPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AffectedAreaPercent",
+          "required": false,
+          "typeClasses": []
+        },
+        "biomeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BiomeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "detectedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectedTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -127,170 +339,12 @@
           "required": false,
           "typeClasses": []
         },
-        "pressureId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PressureId",
-          "required": false,
-          "typeClasses": []
-        },
-        "signalCategory": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignalCategory",
-          "required": true,
-          "typeClasses": []
-        },
-        "signalId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignalId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.compute-systemic-pressure-signal",
-      "status": "ACTIVE"
-    },
-    "detect-ecological-pressure": {
-      "apiName": "detect-ecological-pressure",
-      "description": "Aggregates species observations into an ecological pressure record with a normalized severity score.",
-      "displayName": "Detect Ecological Pressure",
-      "operations": [
-        {
-          "objectTypeApiName": "EcologicalPressure",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "affectedBiomeCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "AffectedBiomeCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "detectedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DetectedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isRoutedToRestoration": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsRoutedToRestoration",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -312,12 +366,21 @@
           "required": true,
           "typeClasses": []
         },
-        "severityScore": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SeverityScore",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
           "required": true,
           "typeClasses": []
         },
@@ -345,7 +408,7 @@
     },
     "emit-kotoba-datom": {
       "apiName": "emit-kotoba-datom",
-      "description": "Emits an append-only Kotoba datom to the mesh for the Tamaki-centered organism.",
+      "description": "Emits a governed datom to the Kotoba mesh for append-only systemic analysis and routing.",
       "displayName": "Emit Kotoba Datom",
       "operations": [
         {
@@ -354,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -390,13 +462,13 @@
           "required": true,
           "typeClasses": []
         },
-        "emittedAt": {
+        "emissionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EmittedAt",
-          "required": false,
+          "displayName": "EmissionTimestamp",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -461,12 +533,21 @@
             }
           }
         },
-        "isImmutable": {
+        "isAcknowledged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsImmutable",
+          "displayName": "IsAcknowledged",
+          "required": false,
+          "typeClasses": []
+        },
+        "meshTopic": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MeshTopic",
           "required": false,
           "typeClasses": []
         },
@@ -479,6 +560,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "payloadSizeBytes": {
           "dataType": {
             "type": "integer"
@@ -488,13 +578,13 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceActor": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceActor",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -521,7 +611,7 @@
     },
     "emit-species-observation": {
       "apiName": "emit-species-observation",
-      "description": "Creates a new append-only species observation datom within a biome, enforcing bounded observation gates.",
+      "description": "Emits a bounded species observation as an append-only Kotoba datom under manifest.edn gates.",
       "displayName": "Emit Species Observation",
       "operations": [
         {
@@ -530,21 +620,30 @@
         }
       ],
       "parameters": {
-        "biomeCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BiomeCode",
-          "required": true,
-          "typeClasses": []
-        },
         "biomeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "BiomeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceLevel": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceLevel",
           "required": false,
           "typeClasses": []
         },
@@ -646,12 +745,21 @@
           "required": true,
           "typeClasses": []
         },
-        "observedAt": {
+        "observationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ObservedAt",
+          "displayName": "ObservationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -662,6 +770,15 @@
           "description": "",
           "displayName": "PopulationEstimate",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "speciesName": {
@@ -697,7 +814,7 @@
     },
     "register-ecosystem-biome": {
       "apiName": "register-ecosystem-biome",
-      "description": "Registers a new biome or ecosystem region for active ecological pressure monitoring.",
+      "description": "Registers a new biome within the living-world organism with governance validation and area measurement.",
       "displayName": "Register Ecosystem Biome",
       "operations": [
         {
@@ -706,6 +823,15 @@
         }
       ],
       "parameters": {
+        "areaHectares": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AreaHectares",
+          "required": false,
+          "typeClasses": []
+        },
         "biomeId": {
           "dataType": {
             "type": "string"
@@ -722,6 +848,15 @@
           "description": "",
           "displayName": "BiomeName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -813,12 +948,12 @@
           "required": false,
           "typeClasses": []
         },
-        "pressureId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PressureId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -831,22 +966,22 @@
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
+        "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegisteredAt",
-          "required": false,
+          "displayName": "RegistrationTimestamp",
+          "required": true,
           "typeClasses": []
         },
-        "surfaceAreaKm2": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SurfaceAreaKm2",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -873,7 +1008,7 @@
     },
     "submit-restoration-proposal": {
       "apiName": "submit-restoration-proposal",
-      "description": "Generates a bounded restoration proposal from ecological pressure findings for organism-level review.",
+      "description": "Submits a bounded restoration proposal routed from systemic pressure findings toward organism-level authority.",
       "displayName": "Submit Restoration Proposal",
       "operations": [
         {
@@ -882,6 +1017,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -900,12 +1044,12 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedCostYen": {
+        "estimatedCost": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "EstimatedCostYen",
+          "displayName": "EstimatedCost",
           "required": true,
           "typeClasses": []
         },
@@ -980,12 +1124,12 @@
           "required": false,
           "typeClasses": []
         },
-        "pressureId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PressureId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -1007,21 +1151,39 @@
           "required": true,
           "typeClasses": []
         },
-        "submittedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SubmittedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetBiomeId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetBiomeId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -1050,117 +1212,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-inochi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EcologicalPressure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,26 +1323,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "affectedBiomes",
-          "cardinality": "MANY",
-          "displayName": "affectedBiomes",
-          "linkTypeRid": "ri.EcologicalPressure.pressure-biome-impact.EcosystemBiome",
+          "apiName": "biome",
+          "cardinality": "ONE",
+          "displayName": "biome",
+          "foreignKeyPropertyApiName": "biomeId",
+          "linkTypeRid": "ri.EcosystemBiome.biome-experiences-pressure.EcologicalPressure",
           "objectTypeApiName": "EcosystemBiome",
           "status": "ACTIVE"
         },
         {
-          "apiName": "restorationProposals",
+          "apiName": "contributingSignals",
           "cardinality": "MANY",
-          "displayName": "restorationProposals",
-          "linkTypeRid": "ri.EcologicalPressure.pressure-restoration-proposal.RestorationProposal",
-          "objectTypeApiName": "RestorationProposal",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "systemicSignals",
-          "cardinality": "MANY",
-          "displayName": "systemicSignals",
-          "linkTypeRid": "ri.EcologicalPressure.pressure-systemic-signal.SystemicPressureSignal",
+          "displayName": "contributingSignals",
+          "linkTypeRid": "ri.EcologicalPressure.pressure-contributes-to-signal.SystemicPressureSignal",
           "objectTypeApiName": "SystemicPressureSignal",
           "status": "ACTIVE"
         }
@@ -1197,7 +1344,7 @@
         "aliases": [],
         "apiName": "EcologicalPressure",
         "datasources": [],
-        "description": "An aggregate ecological pressure signal derived from multiple species observations, routed toward restoration.",
+        "description": "A detected ecological pressure within a biome, representing environmental stressors that may affect species and ecosystem health.",
         "displayName": "Ecological Pressure",
         "icon": {
           "color": "#2D72D2",
@@ -1207,12 +1354,36 @@
         "pluralDisplayName": "",
         "primaryKey": "pressureId",
         "properties": {
-          "affectedBiomeCount": {
+          "affectedAreaPercent": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "AffectedBiomeCount",
-            "rid": "ri.EcologicalPressure.affectedBiomeCount",
+            "displayName": "AffectedAreaPercent",
+            "rid": "ri.EcologicalPressure.affectedAreaPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "biomeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BiomeId",
+            "rid": "ri.EcologicalPressure.biomeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EcologicalPressure.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1231,12 +1402,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "detectedAt": {
+          "detectedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DetectedAt",
-            "rid": "ri.EcologicalPressure.detectedAt",
+            "displayName": "DetectedTimestamp",
+            "rid": "ri.EcologicalPressure.detectedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1279,12 +1450,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRoutedToRestoration": {
+          "isEscalated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRoutedToRestoration",
-            "rid": "ri.EcologicalPressure.isRoutedToRestoration",
+            "displayName": "IsEscalated",
+            "rid": "ri.EcologicalPressure.isEscalated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EcologicalPressure.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1315,12 +1498,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityScore": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SeverityScore",
-            "rid": "ri.EcologicalPressure.severityScore",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EcologicalPressure.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.EcologicalPressure.severityLevel",
             "status": {
               "type": "active"
             },
@@ -1361,7 +1556,7 @@
     "EcosystemBiome": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1370,20 +1565,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "speciesObservations",
+          "apiName": "observations",
           "cardinality": "MANY",
-          "displayName": "speciesObservations",
-          "linkTypeRid": "ri.EcosystemBiome.biome-species-observations.SpeciesObservation",
+          "displayName": "observations",
+          "linkTypeRid": "ri.EcosystemBiome.biome-contains-observation.SpeciesObservation",
           "objectTypeApiName": "SpeciesObservation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "causingPressure",
-          "cardinality": "ONE",
-          "displayName": "causingPressure",
-          "foreignKeyPropertyApiName": "pressureId",
-          "linkTypeRid": "ri.EcologicalPressure.pressure-biome-impact.EcosystemBiome",
+          "apiName": "pressures",
+          "cardinality": "MANY",
+          "displayName": "pressures",
+          "linkTypeRid": "ri.EcosystemBiome.biome-experiences-pressure.EcologicalPressure",
           "objectTypeApiName": "EcologicalPressure",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.inochi-living-world-to-repository-anchor.EcosystemBiome",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.inochi-living-world-to-canonical-parent.EcosystemBiome",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1391,7 +1603,7 @@
         "aliases": [],
         "apiName": "EcosystemBiome",
         "datasources": [],
-        "description": "A registered biome or ecosystem region tracked by the Inochi organ for ecological pressure monitoring.",
+        "description": "A registered biome within the Tamaki-centered organism, representing a bounded ecological zone with defined boundaries and governance status.",
         "displayName": "Ecosystem Biome",
         "icon": {
           "color": "#2D72D2",
@@ -1401,6 +1613,18 @@
         "pluralDisplayName": "",
         "primaryKey": "biomeId",
         "properties": {
+          "areaHectares": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AreaHectares",
+            "rid": "ri.EcosystemBiome.areaHectares",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "biomeId": {
             "dataType": {
               "type": "string"
@@ -1419,6 +1643,18 @@
             },
             "displayName": "BiomeName",
             "rid": "ri.EcosystemBiome.biomeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EcosystemBiome.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1485,12 +1721,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pressureId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PressureId",
-            "rid": "ri.EcosystemBiome.pressureId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EcosystemBiome.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1509,24 +1745,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.EcosystemBiome.registeredAt",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.EcosystemBiome.registrationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "surfaceAreaKm2": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SurfaceAreaKm2",
-            "rid": "ri.EcosystemBiome.surfaceAreaKm2",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EcosystemBiome.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1567,7 +1803,7 @@
     "KotobaDatom": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1576,11 +1812,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceObservation",
+          "apiName": "observation",
           "cardinality": "ONE",
-          "displayName": "sourceObservation",
+          "displayName": "observation",
           "foreignKeyPropertyApiName": "observationId",
-          "linkTypeRid": "ri.SpeciesObservation.observation-datom-emission.KotobaDatom",
+          "linkTypeRid": "ri.SpeciesObservation.observation-emits-datom.KotobaDatom",
           "objectTypeApiName": "SpeciesObservation",
           "status": "ACTIVE"
         }
@@ -1589,7 +1825,7 @@
         "aliases": [],
         "apiName": "KotobaDatom",
         "datasources": [],
-        "description": "An append-only Kotoba datom record emitted by the Inochi organ mesh for the Tamaki-centered organism.",
+        "description": "An append-only Kotoba datom record that carries governed observation data into the Kotoba mesh for systemic analysis.",
         "displayName": "Kotoba Datom",
         "icon": {
           "color": "#2D72D2",
@@ -1599,6 +1835,18 @@
         "pluralDisplayName": "",
         "primaryKey": "datomId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaDatom.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1647,12 +1895,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "emittedAt": {
+          "emissionTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "EmittedAt",
-            "rid": "ri.KotobaDatom.emittedAt",
+            "displayName": "EmissionTimestamp",
+            "rid": "ri.KotobaDatom.emissionTimestamp",
             "status": {
               "type": "active"
             },
@@ -1683,12 +1931,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isImmutable": {
+          "isAcknowledged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsImmutable",
-            "rid": "ri.KotobaDatom.isImmutable",
+            "displayName": "IsAcknowledged",
+            "rid": "ri.KotobaDatom.isAcknowledged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "meshTopic": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MeshTopic",
+            "rid": "ri.KotobaDatom.meshTopic",
             "status": {
               "type": "active"
             },
@@ -1707,6 +1967,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaDatom.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "payloadSizeBytes": {
             "dataType": {
               "type": "integer"
@@ -1719,12 +1991,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceActor": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceActor",
-            "rid": "ri.KotobaDatom.sourceActor",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaDatom.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1765,7 +2037,7 @@
     "RestorationProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1774,12 +2046,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourcePressure",
+          "apiName": "signal",
           "cardinality": "ONE",
-          "displayName": "sourcePressure",
-          "foreignKeyPropertyApiName": "pressureId",
-          "linkTypeRid": "ri.EcologicalPressure.pressure-restoration-proposal.RestorationProposal",
-          "objectTypeApiName": "EcologicalPressure",
+          "displayName": "signal",
+          "foreignKeyPropertyApiName": "signalId",
+          "linkTypeRid": "ri.SystemicPressureSignal.signal-triggers-proposal.RestorationProposal",
+          "objectTypeApiName": "SystemicPressureSignal",
           "status": "ACTIVE"
         }
       ],
@@ -1787,7 +2059,7 @@
         "aliases": [],
         "apiName": "RestorationProposal",
         "datasources": [],
-        "description": "A bounded restoration proposal generated from aggregate ecological pressure findings, subject to Tamaki organism-level authority.",
+        "description": "A bounded proposal for ecological restoration, routed from aggregate systemic findings toward Tamaki organism-level authority.",
         "displayName": "Restoration Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -1797,6 +2069,18 @@
         "pluralDisplayName": "",
         "primaryKey": "proposalId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RestorationProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1821,12 +2105,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedCostYen": {
+          "estimatedCost": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "EstimatedCostYen",
-            "rid": "ri.RestorationProposal.estimatedCostYen",
+            "displayName": "EstimatedCost",
+            "rid": "ri.RestorationProposal.estimatedCost",
             "status": {
               "type": "active"
             },
@@ -1869,12 +2153,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pressureId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PressureId",
-            "rid": "ri.RestorationProposal.pressureId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RestorationProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1905,24 +2189,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submittedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SubmittedAt",
-            "rid": "ri.RestorationProposal.submittedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RestorationProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetBiomeId": {
+          "reviewStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetBiomeId",
-            "rid": "ri.RestorationProposal.targetBiomeId",
+            "displayName": "ReviewStatus",
+            "rid": "ri.RestorationProposal.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignalId",
+            "rid": "ri.RestorationProposal.signalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedTimestamp",
+            "rid": "ri.RestorationProposal.submittedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1963,7 +2271,7 @@
     "SpeciesObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1972,19 +2280,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "biomeRecord",
+          "apiName": "biome",
           "cardinality": "ONE",
-          "displayName": "biomeRecord",
+          "displayName": "biome",
           "foreignKeyPropertyApiName": "biomeId",
-          "linkTypeRid": "ri.EcosystemBiome.biome-species-observations.SpeciesObservation",
+          "linkTypeRid": "ri.EcosystemBiome.biome-contains-observation.SpeciesObservation",
           "objectTypeApiName": "EcosystemBiome",
           "status": "ACTIVE"
         },
         {
-          "apiName": "emittedDatoms",
+          "apiName": "datoms",
           "cardinality": "MANY",
-          "displayName": "emittedDatoms",
-          "linkTypeRid": "ri.SpeciesObservation.observation-datom-emission.KotobaDatom",
+          "displayName": "datoms",
+          "linkTypeRid": "ri.SpeciesObservation.observation-emits-datom.KotobaDatom",
           "objectTypeApiName": "KotobaDatom",
           "status": "ACTIVE"
         }
@@ -1993,7 +2301,7 @@
         "aliases": [],
         "apiName": "SpeciesObservation",
         "datasources": [],
-        "description": "An append-only bounded observation of a species within a biome, emitted as a Kotoba datom.",
+        "description": "A bounded observation of a species within an ecosystem, emitted as append-only Kotoba datom data under manifest.edn gates.",
         "displayName": "Species Observation",
         "icon": {
           "color": "#2D72D2",
@@ -2003,24 +2311,36 @@
         "pluralDisplayName": "",
         "primaryKey": "observationId",
         "properties": {
-          "biomeCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BiomeCode",
-            "rid": "ri.SpeciesObservation.biomeCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "biomeId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "BiomeId",
             "rid": "ri.SpeciesObservation.biomeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SpeciesObservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceLevel": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceLevel",
+            "rid": "ri.SpeciesObservation.confidenceLevel",
             "status": {
               "type": "active"
             },
@@ -2099,12 +2419,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observedAt": {
+          "observationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ObservedAt",
-            "rid": "ri.SpeciesObservation.observedAt",
+            "displayName": "ObservationTimestamp",
+            "rid": "ri.SpeciesObservation.observationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SpeciesObservation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2117,6 +2449,18 @@
             },
             "displayName": "PopulationEstimate",
             "rid": "ri.SpeciesObservation.populationEstimate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SpeciesObservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2169,7 +2513,7 @@
     "SystemicPressureSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2178,12 +2522,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "contributingPressure",
+          "apiName": "pressure",
           "cardinality": "ONE",
-          "displayName": "contributingPressure",
+          "displayName": "pressure",
           "foreignKeyPropertyApiName": "pressureId",
-          "linkTypeRid": "ri.EcologicalPressure.pressure-systemic-signal.SystemicPressureSignal",
+          "linkTypeRid": "ri.EcologicalPressure.pressure-contributes-to-signal.SystemicPressureSignal",
           "objectTypeApiName": "EcologicalPressure",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "proposals",
+          "cardinality": "MANY",
+          "displayName": "proposals",
+          "linkTypeRid": "ri.SystemicPressureSignal.signal-triggers-proposal.RestorationProposal",
+          "objectTypeApiName": "RestorationProposal",
           "status": "ACTIVE"
         }
       ],
@@ -2191,7 +2543,7 @@
         "aliases": [],
         "apiName": "SystemicPressureSignal",
         "datasources": [],
-        "description": "A systemic pressure signal aggregated across multiple biomes and species, used for organism-level health assessment.",
+        "description": "An aggregate signal computed from multiple ecological pressures, representing systemic stress patterns across the living-world organism.",
         "displayName": "Systemic Pressure Signal",
         "icon": {
           "color": "#2D72D2",
@@ -2201,36 +2553,24 @@
         "pluralDisplayName": "",
         "primaryKey": "signalId",
         "properties": {
-          "aggregatedScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AggregatedScore",
-            "rid": "ri.SystemicPressureSignal.aggregatedScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SystemicPressureSignal.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "computedAt": {
+          "computationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ComputedAt",
-            "rid": "ri.SystemicPressureSignal.computedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contributingPressureCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ContributingPressureCount",
-            "rid": "ri.SystemicPressureSignal.contributingPressureCount",
+            "displayName": "ComputationTimestamp",
+            "rid": "ri.SystemicPressureSignal.computationTimestamp",
             "status": {
               "type": "active"
             },
@@ -2285,12 +2625,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEscalated": {
+          "isThresholdExceeded": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEscalated",
-            "rid": "ri.SystemicPressureSignal.isEscalated",
+            "displayName": "IsThresholdExceeded",
+            "rid": "ri.SystemicPressureSignal.isThresholdExceeded",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SystemicPressureSignal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pressureCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PressureCount",
+            "rid": "ri.SystemicPressureSignal.pressureCount",
             "status": {
               "type": "active"
             },
@@ -2303,6 +2667,18 @@
             },
             "displayName": "PressureId",
             "rid": "ri.SystemicPressureSignal.pressureId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SystemicPressureSignal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2327,6 +2703,18 @@
             },
             "displayName": "SignalId",
             "rid": "ri.SystemicPressureSignal.signalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalStrength": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SignalStrength",
+            "rid": "ri.SystemicPressureSignal.signalStrength",
             "status": {
               "type": "active"
             },
@@ -2363,54 +2751,176 @@
         "titleProperty": "signalId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "inochiLivingWorldGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "inochiLivingWorldGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.inochi-living-world-to-repository-anchor.EcosystemBiome",
+          "objectTypeApiName": "EcosystemBiome",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "inochiLivingWorldDomainItems",
+          "cardinality": "MANY",
+          "displayName": "inochiLivingWorldDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.inochi-living-world-to-canonical-parent.EcosystemBiome",
+          "objectTypeApiName": "EcosystemBiome",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiInochi",
-    "description": "Governed ontology for the Inochi organ that mirrors species, ecosystems, biomes, and ecological pressures into append-only Kotoba datoms and routes aggregate findings toward restoration.",
-    "displayName": "Inochi Living-World Organ",
+    "description": "Governed ontology for the Inochi living-world organ that mirrors species, ecosystems, biomes, and ecological pressures into append-only Kotoba datoms and routes aggregate findings toward restoration.",
+    "displayName": "Inochi Living-World Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-inochi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

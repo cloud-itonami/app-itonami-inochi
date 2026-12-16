@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SpeciesObservation } from './SpeciesObservation.js';
 import type { EcologicalPressure } from './EcologicalPressure.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +20,36 @@ import type {
 
 export namespace EcosystemBiome {
   export type PropertyKeys =
+    | 'areaHectares'
     | 'biomeId'
     | 'biomeName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'pressureId'
+    | 'ontologyVerificationState'
     | 'regionCode'
-    | 'registeredAt'
-    | 'surfaceAreaKm2'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly causingPressure: $SingleLinkAccessor<EcologicalPressure>;
-    readonly speciesObservations: SpeciesObservation.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly observations: SpeciesObservation.ObjectSet;
+    readonly pressures: EcologicalPressure.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AreaHectares'
+     */
+    readonly areaHectares: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +62,12 @@ export namespace EcosystemBiome {
      *   display name: 'BiomeName'
      */
     readonly biomeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +101,9 @@ export namespace EcosystemBiome {
     /**
      *   property status: active
      *
-     *   display name: 'PressureId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pressureId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +113,15 @@ export namespace EcosystemBiome {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurfaceAreaKm2'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly surfaceAreaKm2: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +164,7 @@ export interface EcosystemBiome extends $ObjectTypeDefinition {
     strictProps: EcosystemBiome.StrictProps;
     requiredProps: 'biomeId';
     apiName: 'EcosystemBiome';
-    description: 'A registered biome or ecosystem region tracked by the Inochi organ for ecological pressure monitoring.';
+    description: 'A registered biome within the Tamaki-centered organism, representing a bounded ecological zone with defined boundaries and governance status.';
     displayName: 'Ecosystem Biome';
     icon: {
       type: 'blueprint';
@@ -155,19 +173,27 @@ export interface EcosystemBiome extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      causingPressure: $ObjectMetadata.Link<EcologicalPressure, false>;
-      speciesObservations: $ObjectMetadata.Link<SpeciesObservation, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      observations: $ObjectMetadata.Link<SpeciesObservation, true>;
+      pressures: $ObjectMetadata.Link<EcologicalPressure, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'biomeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AreaHectares'
+       */
+      areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +206,12 @@ export interface EcosystemBiome extends $ObjectTypeDefinition {
        *   display name: 'BiomeName'
        */
       biomeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +245,9 @@ export interface EcosystemBiome extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PressureId'
+       *   display name: 'OntologyVerificationState'
        */
-      pressureId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +257,15 @@ export interface EcosystemBiome extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RegistrationTimestamp'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurfaceAreaKm2'
+       *   display name: 'RepositoryAnchorId'
        */
-      surfaceAreaKm2: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,25 +17,34 @@ import type {
 
 export namespace KotobaDatom {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'datomId'
     | 'datomType'
     | 'egressPermitted'
-    | 'emittedAt'
+    | 'emissionTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isImmutable'
+    | 'isAcknowledged'
+    | 'meshTopic'
     | 'observationId'
+    | 'ontologyVerificationState'
     | 'payloadSizeBytes'
-    | 'sourceActor'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceObservation: $SingleLinkAccessor<SpeciesObservation>;
+    readonly observation: $SingleLinkAccessor<SpeciesObservation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +72,9 @@ export namespace KotobaDatom {
     /**
      *   property status: active
      *
-     *   display name: 'EmittedAt'
+     *   display name: 'EmissionTimestamp'
      */
-    readonly emittedAt: $PropType['timestamp'] | undefined;
+    readonly emissionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +90,15 @@ export namespace KotobaDatom {
     /**
      *   property status: active
      *
-     *   display name: 'IsImmutable'
+     *   display name: 'IsAcknowledged'
      */
-    readonly isImmutable: $PropType['boolean'] | undefined;
+    readonly isAcknowledged: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MeshTopic'
+     */
+    readonly meshTopic: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +108,21 @@ export namespace KotobaDatom {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PayloadSizeBytes'
      */
     readonly payloadSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceActor'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceActor: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface KotobaDatom extends $ObjectTypeDefinition {
     strictProps: KotobaDatom.StrictProps;
     requiredProps: 'datomId';
     apiName: 'KotobaDatom';
-    description: 'An append-only Kotoba datom record emitted by the Inochi organ mesh for the Tamaki-centered organism.';
+    description: 'An append-only Kotoba datom record that carries governed observation data into the Kotoba mesh for systemic analysis.';
     displayName: 'Kotoba Datom';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,24 @@ export interface KotobaDatom extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceObservation: $ObjectMetadata.Link<SpeciesObservation, false>;
+      observation: $ObjectMetadata.Link<SpeciesObservation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'datomId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,9 +219,9 @@ export interface KotobaDatom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EmittedAt'
+       *   display name: 'EmissionTimestamp'
        */
-      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      emissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +237,15 @@ export interface KotobaDatom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsImmutable'
+       *   display name: 'IsAcknowledged'
        */
-      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MeshTopic'
+       */
+      meshTopic: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +255,21 @@ export interface KotobaDatom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PayloadSizeBytes'
        */
       payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceActor'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceActor: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

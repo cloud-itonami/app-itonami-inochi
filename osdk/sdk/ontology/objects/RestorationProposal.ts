@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EcologicalPressure } from './EcologicalPressure.js';
+import type { SystemicPressureSignal } from './SystemicPressureSignal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,34 @@ import type {
 
 export namespace RestorationProposal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedCostYen'
+    | 'estimatedCost'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
-    | 'pressureId'
+    | 'ontologyVerificationState'
     | 'proposalId'
     | 'proposalTitle'
-    | 'submittedAt'
-    | 'targetBiomeId'
+    | 'repositoryAnchorId'
+    | 'reviewStatus'
+    | 'signalId'
+    | 'submittedTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourcePressure: $SingleLinkAccessor<EcologicalPressure>;
+    readonly signal: $SingleLinkAccessor<SystemicPressureSignal>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +60,9 @@ export namespace RestorationProposal {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedCostYen'
+     *   display name: 'EstimatedCost'
      */
-    readonly estimatedCostYen: $PropType['double'] | undefined;
+    readonly estimatedCost: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +84,9 @@ export namespace RestorationProposal {
     /**
      *   property status: active
      *
-     *   display name: 'PressureId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pressureId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +102,27 @@ export namespace RestorationProposal {
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetBiomeId'
+     *   display name: 'ReviewStatus'
      */
-    readonly targetBiomeId: $PropType['string'] | undefined;
+    readonly reviewStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalId'
+     */
+    readonly signalId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedTimestamp'
+     */
+    readonly submittedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface RestorationProposal extends $ObjectTypeDefinition {
     strictProps: RestorationProposal.StrictProps;
     requiredProps: 'proposalId';
     apiName: 'RestorationProposal';
-    description: 'A bounded restoration proposal generated from aggregate ecological pressure findings, subject to Tamaki organism-level authority.';
+    description: 'A bounded proposal for ecological restoration, routed from aggregate systemic findings toward Tamaki organism-level authority.';
     displayName: 'Restoration Proposal';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,24 @@ export interface RestorationProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourcePressure: $ObjectMetadata.Link<EcologicalPressure, false>;
+      signal: $ObjectMetadata.Link<SystemicPressureSignal, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'proposalId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +207,9 @@ export interface RestorationProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedCostYen'
+       *   display name: 'EstimatedCost'
        */
-      estimatedCostYen: $PropertyDef<'double', 'nullable', 'single'>;
+      estimatedCost: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +231,9 @@ export interface RestorationProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PressureId'
+       *   display name: 'OntologyVerificationState'
        */
-      pressureId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +249,27 @@ export interface RestorationProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetBiomeId'
+       *   display name: 'ReviewStatus'
        */
-      targetBiomeId: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalId'
+       */
+      signalId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedTimestamp'
+       */
+      submittedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

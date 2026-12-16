@@ -18,38 +18,47 @@ import type {
 
 export namespace SpeciesObservation {
   export type PropertyKeys =
-    | 'biomeCode'
     | 'biomeId'
+    | 'canonicalTargetId'
+    | 'confidenceLevel'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
     | 'observationId'
-    | 'observedAt'
+    | 'observationTimestamp'
+    | 'ontologyVerificationState'
     | 'populationEstimate'
+    | 'repositoryAnchorId'
     | 'speciesName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly biomeRecord: $SingleLinkAccessor<EcosystemBiome>;
-    readonly emittedDatoms: KotobaDatom.ObjectSet;
+    readonly biome: $SingleLinkAccessor<EcosystemBiome>;
+    readonly datoms: KotobaDatom.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BiomeCode'
-     */
-    readonly biomeCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'BiomeId'
      */
     readonly biomeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceLevel'
+     */
+    readonly confidenceLevel: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +98,27 @@ export namespace SpeciesObservation {
     /**
      *   property status: active
      *
-     *   display name: 'ObservedAt'
+     *   display name: 'ObservationTimestamp'
      */
-    readonly observedAt: $PropType['timestamp'] | undefined;
+    readonly observationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PopulationEstimate'
      */
     readonly populationEstimate: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface SpeciesObservation extends $ObjectTypeDefinition {
     strictProps: SpeciesObservation.StrictProps;
     requiredProps: 'observationId';
     apiName: 'SpeciesObservation';
-    description: 'An append-only bounded observation of a species within a biome, emitted as a Kotoba datom.';
+    description: 'A bounded observation of a species within an ecosystem, emitted as append-only Kotoba datom data under manifest.edn gates.';
     displayName: 'Species Observation';
     icon: {
       type: 'blueprint';
@@ -155,14 +176,14 @@ export interface SpeciesObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      biomeRecord: $ObjectMetadata.Link<EcosystemBiome, false>;
-      emittedDatoms: $ObjectMetadata.Link<KotobaDatom, true>;
+      biome: $ObjectMetadata.Link<EcosystemBiome, false>;
+      datoms: $ObjectMetadata.Link<KotobaDatom, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'observationId';
@@ -171,15 +192,21 @@ export interface SpeciesObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BiomeCode'
-       */
-      biomeCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'BiomeId'
        */
       biomeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceLevel'
+       */
+      confidenceLevel: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +246,27 @@ export interface SpeciesObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ObservedAt'
+       *   display name: 'ObservationTimestamp'
        */
-      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      observationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PopulationEstimate'
        */
       populationEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

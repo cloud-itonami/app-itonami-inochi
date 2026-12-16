@@ -11,23 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeSystemicPressureSignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aggregatedScore: {
-      displayName: 'AggregatedScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    computedAt: {
-      displayName: 'ComputedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    contributingPressureCount: {
-      displayName: 'ContributingPressureCount';
+    computationTimestamp: {
+      displayName: 'ComputationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,11 +47,23 @@ export namespace computeSystemicPressureSignal {
       nullable: false;
       type: 'string';
     };
-    isEscalated: {
-      displayName: 'IsEscalated';
+    isThresholdExceeded: {
+      displayName: 'IsThresholdExceeded';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pressureCount: {
+      displayName: 'PressureCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     pressureId: {
       displayName: 'PressureId';
@@ -65,10 +71,16 @@ export namespace computeSystemicPressureSignal {
       nullable: true;
       type: 'string';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     signalCategory: {
       displayName: 'SignalCategory';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     signalId: {
@@ -76,6 +88,12 @@ export namespace computeSystemicPressureSignal {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    signalStrength: {
+      displayName: 'SignalStrength';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +110,12 @@ export namespace computeSystemicPressureSignal {
   };
 
   /**
-   * Aggregates multiple ecological pressures into a systemic signal for organism-level health assessment.
+   * Computes an aggregate systemic pressure signal from multiple ecological pressures across biomes.
    */
   export interface Params {
-    readonly aggregatedScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly contributingPressureCount: ActionParam.PrimitiveType<'integer'>;
+    readonly computationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +125,21 @@ export namespace computeSystemicPressureSignal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEscalated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isThresholdExceeded?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pressureCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly pressureId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalCategory: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalCategory?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly signalId: ActionParam.PrimitiveType<'string'>;
+
+    readonly signalStrength: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace computeSystemicPressureSignal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregates multiple ecological pressures into a systemic signal for organism-level health assessment.
+     * Computes an aggregate systemic pressure signal from multiple ecological pressures across biomes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeSystemicPressureSignal.Params,
@@ -140,30 +164,33 @@ export namespace computeSystemicPressureSignal {
 }
 
 /**
- * Aggregates multiple ecological pressures into a systemic signal for organism-level health assessment.
+ * Computes an aggregate systemic pressure signal from multiple ecological pressures across biomes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} aggregatedScore
- * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
- * @param {ActionParam.PrimitiveType<"integer">} contributingPressureCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} computationTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEscalated]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isThresholdExceeded]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} pressureCount
  * @param {ActionParam.PrimitiveType<"string">} [pressureId]
- * @param {ActionParam.PrimitiveType<"string">} signalCategory
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [signalCategory]
  * @param {ActionParam.PrimitiveType<"string">} signalId
+ * @param {ActionParam.PrimitiveType<"double">} signalStrength
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeSystemicPressureSignal extends ActionDefinition<computeSystemicPressureSignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeSystemicPressureSignal';
-    description: 'Aggregates multiple ecological pressures into a systemic signal for organism-level health assessment.';
+    description: 'Computes an aggregate systemic pressure signal from multiple ecological pressures across biomes.';
     displayName: 'Compute Systemic Pressure Signal';
     modifiedEntities: {
       SystemicPressureSignal: {

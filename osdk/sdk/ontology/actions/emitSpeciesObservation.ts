@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitSpeciesObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    biomeCode: {
-      displayName: 'BiomeCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     biomeId: {
       displayName: 'BiomeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidenceLevel: {
+      displayName: 'ConfidenceLevel';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,17 +65,29 @@ export namespace emitSpeciesObservation {
       nullable: false;
       type: 'string';
     };
-    observedAt: {
-      displayName: 'ObservedAt';
+    observationTimestamp: {
+      displayName: 'ObservationTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     populationEstimate: {
       displayName: 'PopulationEstimate';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     speciesName: {
       displayName: 'SpeciesName';
@@ -92,12 +110,14 @@ export namespace emitSpeciesObservation {
   };
 
   /**
-   * Creates a new append-only species observation datom within a biome, enforcing bounded observation gates.
+   * Emits a bounded species observation as an append-only Kotoba datom under manifest.edn gates.
    */
   export interface Params {
-    readonly biomeCode: ActionParam.PrimitiveType<'string'>;
-
     readonly biomeId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceLevel?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,9 +131,13 @@ export namespace emitSpeciesObservation {
 
     readonly observationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly observationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly populationEstimate: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly speciesName: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace emitSpeciesObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new append-only species observation datom within a biome, enforcing bounded observation gates.
+     * Emits a bounded species observation as an append-only Kotoba datom under manifest.edn gates.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitSpeciesObservation.Params,
@@ -140,22 +164,25 @@ export namespace emitSpeciesObservation {
 }
 
 /**
- * Creates a new append-only species observation datom within a biome, enforcing bounded observation gates.
+ * Emits a bounded species observation as an append-only Kotoba datom under manifest.edn gates.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} biomeCode
  * @param {ActionParam.PrimitiveType<"string">} [biomeId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [confidenceLevel]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
  * @param {ActionParam.PrimitiveType<"string">} observationId
- * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} observationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} populationEstimate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} speciesName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace emitSpeciesObservation {
 export interface emitSpeciesObservation extends ActionDefinition<emitSpeciesObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitSpeciesObservation';
-    description: 'Creates a new append-only species observation datom within a biome, enforcing bounded observation gates.';
+    description: 'Emits a bounded species observation as an append-only Kotoba datom under manifest.edn gates.';
     displayName: 'Emit Species Observation';
     modifiedEntities: {
       SpeciesObservation: {
