@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.inochilivingworldorgan.ontology
+(ontology cloud.itonami.inochilivingworld.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-inochi")
-  (:iri-base "https://itonami.cloud/ns/inochi-living-world-organ#")
+  (:iri-base "https://itonami.cloud/ns/inochi-living-world#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :inochi-living-world-organ/SpeciesObservation
+  (class :inochi-living-world/EcosystemBiome
     (:extends [:kotoba/Resource])
-    (:implements [:inochi-living-world-organ/DomainGovernedArtifact])
-    (:primary-key :inochi-living-world-organ/observationId)
-    (:required [:inochi-living-world-organ/observationId :inochi-living-world-organ/speciesName :inochi-living-world-organ/biomeCode :inochi-living-world-organ/populationEstimate :inochi-living-world-organ/observedAt :inochi-living-world-organ/isVerified :inochi-living-world-organ/biomeId])
-    (:invariant "Every species observation must reference a valid biome and must never contain precise target lists or assign value to living beings.")
-    (:meaning "Bounded observation record"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inochi-living-world/biomeId)
+    (:required [:inochi-living-world/biomeId :inochi-living-world/biomeName :inochi-living-world/regionCode :inochi-living-world/registrationTimestamp :inochi-living-world/isActive :inochi-living-world/areaHectares])
+    (:invariant "A biome must be registered with a unique biomeId and active status before any observations or pressures can be associated with it.")
+    (:meaning "governed-entry"))
 
-  (class :inochi-living-world-organ/EcosystemBiome
+  (class :inochi-living-world/SpeciesObservation
     (:extends [:kotoba/Resource])
-    (:implements [:inochi-living-world-organ/DomainGovernedArtifact])
-    (:primary-key :inochi-living-world-organ/biomeId)
-    (:required [:inochi-living-world-organ/biomeId :inochi-living-world-organ/biomeName :inochi-living-world-organ/regionCode :inochi-living-world-organ/surfaceAreaKm2 :inochi-living-world-organ/registeredAt :inochi-living-world-organ/isActive :inochi-living-world-organ/pressureId])
-    (:invariant "A biome must have a unique biomeId and a valid regionCode; inactive biomes must not receive new observations.")
-    (:meaning "Biome registry entry"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inochi-living-world/observationId)
+    (:required [:inochi-living-world/observationId :inochi-living-world/speciesName :inochi-living-world/observationTimestamp :inochi-living-world/populationEstimate :inochi-living-world/confidenceLevel :inochi-living-world/isVerified :inochi-living-world/biomeId])
+    (:invariant "Species observations must be emitted as Kotoba datoms with verified governance status; unverified observations remain in draft state.")
+    (:meaning "append-only-record"))
 
-  (class :inochi-living-world-organ/EcologicalPressure
+  (class :inochi-living-world/EcologicalPressure
     (:extends [:kotoba/Resource])
-    (:implements [:inochi-living-world-organ/DomainGovernedArtifact])
-    (:primary-key :inochi-living-world-organ/pressureId)
-    (:required [:inochi-living-world-organ/pressureId :inochi-living-world-organ/pressureType :inochi-living-world-organ/severityScore :inochi-living-world-organ/affectedBiomeCount :inochi-living-world-organ/detectedAt :inochi-living-world-organ/isRoutedToRestoration])
-    (:invariant "Severity score must be in [0.0, 1.0]; a pressure cannot be routed to restoration without at least one affected biome.")
-    (:meaning "Aggregate pressure signal"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inochi-living-world/pressureId)
+    (:required [:inochi-living-world/pressureId :inochi-living-world/pressureType :inochi-living-world/severityLevel :inochi-living-world/detectedTimestamp :inochi-living-world/isEscalated :inochi-living-world/affectedAreaPercent :inochi-living-world/biomeId])
+    (:invariant "An ecological pressure must reach severity level 4 or above before it can be escalated for systemic signal computation.")
+    (:meaning "governance-gate"))
 
-  (class :inochi-living-world-organ/RestorationProposal
+  (class :inochi-living-world/SystemicPressureSignal
     (:extends [:kotoba/Resource])
-    (:implements [:inochi-living-world-organ/DomainGovernedArtifact])
-    (:primary-key :inochi-living-world-organ/proposalId)
-    (:required [:inochi-living-world-organ/proposalId :inochi-living-world-organ/proposalTitle :inochi-living-world-organ/targetBiomeId :inochi-living-world-organ/estimatedCostYen :inochi-living-world-organ/submittedAt :inochi-living-world-organ/isApproved :inochi-living-world-organ/pressureId])
-    (:invariant "A proposal must target exactly one biome and cannot be approved without organism-level authority from Tamaki.")
-    (:meaning "Bounded restoration intervention"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inochi-living-world/signalId)
+    (:required [:inochi-living-world/signalId :inochi-living-world/signalStrength :inochi-living-world/computationTimestamp :inochi-living-world/pressureCount :inochi-living-world/isThresholdExceeded :inochi-living-world/signalCategory :inochi-living-world/pressureId])
+    (:invariant "A systemic pressure signal exceeding the governance threshold must trigger a restoration proposal; Tamaki retains organism-level authority o")
+    (:meaning "authority-boundary"))
 
-  (class :inochi-living-world-organ/KotobaDatom
+  (class :inochi-living-world/RestorationProposal
     (:extends [:kotoba/Resource])
-    (:implements [:inochi-living-world-organ/DomainGovernedArtifact])
-    (:primary-key :inochi-living-world-organ/datomId)
-    (:required [:inochi-living-world-organ/datomId :inochi-living-world-organ/datomType :inochi-living-world-organ/sourceActor :inochi-living-world-organ/payloadSizeBytes :inochi-living-world-organ/emittedAt :inochi-living-world-organ/isImmutable :inochi-living-world-organ/observationId])
-    (:invariant "Datoms are immutable once emitted; no datom may be modified or deleted after emission.")
-    (:meaning "Append-only mesh record"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inochi-living-world/proposalId)
+    (:required [:inochi-living-world/proposalId :inochi-living-world/proposalTitle :inochi-living-world/submittedTimestamp :inochi-living-world/estimatedCost :inochi-living-world/isApproved :inochi-living-world/reviewStatus :inochi-living-world/signalId])
+    (:invariant "Restoration proposals must originate from systemic pressure signals and never produce precise target lists or assign value to living beings.")
+    (:meaning "bounded-proposal"))
 
-  (class :inochi-living-world-organ/SystemicPressureSignal
+  (class :inochi-living-world/KotobaDatom
     (:extends [:kotoba/Resource])
-    (:implements [:inochi-living-world-organ/DomainGovernedArtifact])
-    (:primary-key :inochi-living-world-organ/signalId)
-    (:required [:inochi-living-world-organ/signalId :inochi-living-world-organ/signalCategory :inochi-living-world-organ/aggregatedScore :inochi-living-world-organ/contributingPressureCount :inochi-living-world-organ/computedAt :inochi-living-world-organ/isEscalated :inochi-living-world-organ/pressureId])
-    (:invariant "A systemic signal must aggregate at least two ecological pressures; escalation requires organism-level authority.")
-    (:meaning "Organism-level health indicator"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inochi-living-world/datomId)
+    (:required [:inochi-living-world/datomId :inochi-living-world/datomType :inochi-living-world/emissionTimestamp :inochi-living-world/payloadSizeBytes :inochi-living-world/isAcknowledged :inochi-living-world/meshTopic :inochi-living-world/observationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only Kotoba datom record that carries governed observation data into the Kotoba mesh for systemic analysis."))
 
-  (relation :inochi-living-world-organ/biomeSpeciesObservations
-    (:from :inochi-living-world-organ/EcosystemBiome)
-    (:to :inochi-living-world-organ/SpeciesObservation)
-    (:foreign-key :inochi-living-world-organ/biomeId))
+  (relation :inochi-living-world/biomeContainsObservation
+    (:from :inochi-living-world/EcosystemBiome)
+    (:to :inochi-living-world/SpeciesObservation)
+    (:foreign-key :inochi-living-world/biomeId))
 
-  (relation :inochi-living-world-organ/pressureBiomeImpact
-    (:from :inochi-living-world-organ/EcologicalPressure)
-    (:to :inochi-living-world-organ/EcosystemBiome)
-    (:foreign-key :inochi-living-world-organ/pressureId))
+  (relation :inochi-living-world/biomeExperiencesPressure
+    (:from :inochi-living-world/EcosystemBiome)
+    (:to :inochi-living-world/EcologicalPressure)
+    (:foreign-key :inochi-living-world/biomeId))
 
-  (relation :inochi-living-world-organ/pressureRestorationProposal
-    (:from :inochi-living-world-organ/EcologicalPressure)
-    (:to :inochi-living-world-organ/RestorationProposal)
-    (:foreign-key :inochi-living-world-organ/pressureId))
+  (relation :inochi-living-world/pressureContributesToSignal
+    (:from :inochi-living-world/EcologicalPressure)
+    (:to :inochi-living-world/SystemicPressureSignal)
+    (:foreign-key :inochi-living-world/pressureId))
 
-  (relation :inochi-living-world-organ/observationDatomEmission
-    (:from :inochi-living-world-organ/SpeciesObservation)
-    (:to :inochi-living-world-organ/KotobaDatom)
-    (:foreign-key :inochi-living-world-organ/observationId))
+  (relation :inochi-living-world/signalTriggersProposal
+    (:from :inochi-living-world/SystemicPressureSignal)
+    (:to :inochi-living-world/RestorationProposal)
+    (:foreign-key :inochi-living-world/signalId))
 
-  (relation :inochi-living-world-organ/pressureSystemicSignal
-    (:from :inochi-living-world-organ/EcologicalPressure)
-    (:to :inochi-living-world-organ/SystemicPressureSignal)
-    (:foreign-key :inochi-living-world-organ/pressureId))
+  (relation :inochi-living-world/observationEmitsDatom
+    (:from :inochi-living-world/SpeciesObservation)
+    (:to :inochi-living-world/KotobaDatom)
+    (:foreign-key :inochi-living-world/observationId))
 
-  (action :inochi-living-world-organ/emit-species-observation
-    (:target :inochi-living-world-organ/SpeciesObservation)
+  (cross-relation :inochi-living-world/inochiLivingWorldToRepositoryAnchor
+    (:from :inochi-living-world/EcosystemBiome)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :inochi-living-world/repositoryAnchorId))
+
+  (cross-relation :inochi-living-world/inochiLivingWorldToCanonicalParent
+    (:from :inochi-living-world/EcosystemBiome)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :inochi-living-world/canonicalTargetId))
+
+  (action :inochi-living-world/register-ecosystem-biome
+    (:target :inochi-living-world/EcosystemBiome)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new append-only species observation datom within a biome, enforcing bounded observation gates."))
+    (:meaning "Registers a new biome within the living-world organism with governance validation and area measurement."))
 
-  (action :inochi-living-world-organ/register-ecosystem-biome
-    (:target :inochi-living-world-organ/EcosystemBiome)
+  (action :inochi-living-world/emit-species-observation
+    (:target :inochi-living-world/SpeciesObservation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new biome or ecosystem region for active ecological pressure monitoring."))
+    (:meaning "Emits a bounded species observation as an append-only Kotoba datom under manifest.edn gates."))
 
-  (action :inochi-living-world-organ/detect-ecological-pressure
-    (:target :inochi-living-world-organ/EcologicalPressure)
+  (action :inochi-living-world/detect-ecological-pressure
+    (:target :inochi-living-world/EcologicalPressure)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Aggregates species observations into an ecological pressure record with a normalized severity score."))
+    (:meaning "Detects and records an ecological pressure within a biome, assigning severity and escalation status."))
 
-  (action :inochi-living-world-organ/submit-restoration-proposal
-    (:target :inochi-living-world-organ/RestorationProposal)
+  (action :inochi-living-world/compute-systemic-pressure-signal
+    (:target :inochi-living-world/SystemicPressureSignal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generates a bounded restoration proposal from ecological pressure findings for organism-level review."))
+    (:meaning "Computes an aggregate systemic pressure signal from multiple ecological pressures across biomes."))
 
-  (action :inochi-living-world-organ/compute-systemic-pressure-signal
-    (:target :inochi-living-world-organ/SystemicPressureSignal)
+  (action :inochi-living-world/submit-restoration-proposal
+    (:target :inochi-living-world/RestorationProposal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Aggregates multiple ecological pressures into a systemic signal for organism-level health assessment."))
+    (:meaning "Submits a bounded restoration proposal routed from systemic pressure findings toward organism-level authority."))
 
-  (action :inochi-living-world-organ/emit-kotoba-datom
-    (:target :inochi-living-world-organ/KotobaDatom)
+  (action :inochi-living-world/emit-kotoba-datom
+    (:target :inochi-living-world/KotobaDatom)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Emits an append-only Kotoba datom to the mesh for the Tamaki-centered organism."))
+    (:meaning "Emits a governed datom to the Kotoba mesh for append-only systemic analysis and routing."))
 
 )

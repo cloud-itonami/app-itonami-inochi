@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitKotobaDatom {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,10 +41,10 @@ export namespace emitKotobaDatom {
       nullable: false;
       type: 'boolean';
     };
-    emittedAt: {
-      displayName: 'EmittedAt';
+    emissionTimestamp: {
+      displayName: 'EmissionTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     executionMode: {
@@ -53,14 +59,26 @@ export namespace emitKotobaDatom {
       nullable: false;
       type: 'string';
     };
-    isImmutable: {
-      displayName: 'IsImmutable';
+    isAcknowledged: {
+      displayName: 'IsAcknowledged';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
+    meshTopic: {
+      displayName: 'MeshTopic';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     observationId: {
       displayName: 'ObservationId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -71,10 +89,10 @@ export namespace emitKotobaDatom {
       nullable: false;
       type: 'integer';
     };
-    sourceActor: {
-      displayName: 'SourceActor';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +110,11 @@ export namespace emitKotobaDatom {
   };
 
   /**
-   * Emits an append-only Kotoba datom to the mesh for the Tamaki-centered organism.
+   * Emits a governed datom to the Kotoba mesh for append-only systemic analysis and routing.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly datomId: ActionParam.PrimitiveType<'string'>;
@@ -103,19 +123,23 @@ export namespace emitKotobaDatom {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly emittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly emissionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isImmutable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAcknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly meshTopic?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly observationId?: ActionParam.PrimitiveType<'string'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly payloadSizeBytes: ActionParam.PrimitiveType<'integer'>;
 
-    readonly sourceActor: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace emitKotobaDatom {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Emits an append-only Kotoba datom to the mesh for the Tamaki-centered organism.
+     * Emits a governed datom to the Kotoba mesh for append-only systemic analysis and routing.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitKotobaDatom.Params,
@@ -140,30 +164,33 @@ export namespace emitKotobaDatom {
 }
 
 /**
- * Emits an append-only Kotoba datom to the mesh for the Tamaki-centered organism.
+ * Emits a governed datom to the Kotoba mesh for append-only systemic analysis and routing.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} datomId
  * @param {ActionParam.PrimitiveType<"string">} datomType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} emissionTimestamp
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isImmutable]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAcknowledged]
+ * @param {ActionParam.PrimitiveType<"string">} [meshTopic]
  * @param {ActionParam.PrimitiveType<"string">} [observationId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} payloadSizeBytes
- * @param {ActionParam.PrimitiveType<"string">} sourceActor
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitKotobaDatom extends ActionDefinition<emitKotobaDatom.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitKotobaDatom';
-    description: 'Emits an append-only Kotoba datom to the mesh for the Tamaki-centered organism.';
+    description: 'Emits a governed datom to the Kotoba mesh for append-only systemic analysis and routing.';
     displayName: 'Emit Kotoba Datom';
     modifiedEntities: {
       KotobaDatom: {

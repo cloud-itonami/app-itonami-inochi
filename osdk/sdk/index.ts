@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   EcologicalPressure,
   EcosystemBiome,
+  RepositoryAnchor,
   KotobaDatom,
+  SekaiShushuDomain,
   RestorationProposal,
   SpeciesObservation,
   SystemicPressureSignal,
